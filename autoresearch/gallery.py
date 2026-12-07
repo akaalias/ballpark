@@ -1622,12 +1622,16 @@ MODEL_URL = ("https://github.com/akaalias/ballpark/releases/download/"
              "model-berlin-ch20/berlin.onnx")   # capture-holdout experiment 20
 
 
-def social_meta(path, title, desc):
-    """OG/Twitter tags for one page. path is '' for the root overview or
-    'gallery/<page>.html'; the card image is shared across all pages."""
+def social_meta(path, title, desc, search_desc=None):
+    """OG/Twitter tags for one page, its canonical address and its search
+    description. path is '' for the root overview or 'gallery/<page>.html';
+    the card image is shared across all pages. search_desc, when given, is
+    what a search result shows (about 155 characters, the search terms
+    first); the social card keeps desc."""
     url = SITE_URL + path
     img = SITE_URL + "assets/social/card.jpg"
     return (
+        f'<link rel="canonical" href="{url}">\n'
         f'<meta property="og:type" content="website">\n'
         f'<meta property="og:site_name" content="“Not all who wander are lost”">\n'
         f'<meta property="og:title" content="{esc(title)}">\n'
@@ -1642,7 +1646,7 @@ def social_meta(path, title, desc):
         f'<meta name="twitter:title" content="{esc(title)}">\n'
         f'<meta name="twitter:description" content="{esc(desc)}">\n'
         f'<meta name="twitter:image" content="{img}">\n'
-        f'<meta name="description" content="{esc(desc)}">')
+        f'<meta name="description" content="{esc(search_desc or desc)}">')
 
 
 def topnav(active, root=False):
@@ -3225,7 +3229,9 @@ Code: <a href="https://github.com/akaalias/ballpark/blob/main/LICENSE"
 style="color:inherit">GPL-3.0-or-later</a> — free software; improved forks must
 stay free —
 <a href="https://github.com/akaalias/ballpark"
-style="color:inherit">source repository</a>.</footer>
+style="color:inherit">source repository</a>.
+One of <a href="https://alexisrondeau.me/autoresearch/"
+style="color:inherit;text-decoration:underline">Alexis Rondeau&rsquo;s autoresearch loops</a>.</footer>
 <a id="gh-ribbon" href="https://github.com/akaalias/ballpark"
 target="_blank" rel="noopener">view on GitHub</a>"""
 
@@ -4868,8 +4874,8 @@ f" The shaded row is where the trunk stopped being learned from scratch: from ex
 
     html_page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{social_meta('', f'Ballpark — “Not all who wander are lost”: Can a UAV learn a city by heart — no GPS, no map on board, just a ${FLIGHT_COMPUTER_USD} flight computer?', f'Yes: a neural memory that knows Berlin by heart. One downward photo in, (lat, lon, confidence) out — usable on {usable_s2} of frames from a photograph it never trained on. The map is the weights, one city in {best_mb:.1f} MB. Found by an autonomous loop of coding agents in {n_all_exp} experiments for ${int(cost_all):,}.')}
-<title>Ballpark &mdash; &ldquo;Not all who wander are lost&rdquo;: Can a UAV learn a city by heart &mdash; no GPS, no map on board, just a ${FLIGHT_COMPUTER_USD} flight computer?</title>
+{social_meta('', f'Ballpark — “Not all who wander are lost”: Can a UAV learn a city by heart — no GPS, no map on board, just a ${FLIGHT_COMPUTER_USD} flight computer?', f'Yes: a neural memory that knows Berlin by heart. One downward photo in, (lat, lon, confidence) out — usable on {usable_s2} of frames from a photograph it never trained on. The map is the weights, one city in {best_mb:.1f} MB. Found by an autonomous loop of coding agents in {n_all_exp} experiments for ${int(cost_all):,}.', f'GNSS-denied (GPS-denied) UAV localisation: a {best_mb:.1f} MB neural memory that knows Berlin by heart, no map on board. Found by autoresearch in {n_all_exp} experiments.')}
+<title>Ballpark: GNSS-denied UAV navigation from a city learned by heart</title>
 <style>{CSS}
 {FP_CSS}
 table.ov-steps{{display:table;margin:14px auto 0;border-collapse:collapse;font:14px/1.5 var(--serif)}}
